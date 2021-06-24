@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-kustomize-test-deployment
+spec:
+  template:
+    spec:
+      containers:
+        - name: deployment-container
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 7
+            timeoutSeconds: 3
+            successThreshold: 1
+            failureThreshold: 3

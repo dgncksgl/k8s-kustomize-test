@@ -6,3 +6,14 @@ bases:
 
 patchesStrategicMerge:
   - environment.yaml
+  - secret.yaml
+  - liveness.yaml
+  - readiness.yaml
+  #- replica-and-rollout-strategy.yaml
+
+secretGenerator:
+  - literals:
+      - username=admin
+      - password=123
+    name: k8s-kustomize-test-secret
+    type: Opaque
